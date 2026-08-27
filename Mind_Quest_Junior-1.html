@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mind Quest Junior — Gujarati to English Brain Adventure</title>
+<meta name="theme-color" content="#5b5be7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#eef7ff;--card:#ffffff;--ink:#17324d;--muted:#60778d;
+  --primary:#5b5be7;--secondary:#19b7a5;--gold:#ffb703;--danger:#ef476f;
+  --shadow:0 12px 35px rgba(40,75,110,.12);--radius:24px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eef7ff,#fff8e8);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:1100px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:25px}
+.logo-badge{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#5b5be7,#19b7a5);display:grid;place-items:center;color:white;font-size:28px;box-shadow:var(--shadow)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;padding:10px 14px;border-radius:18px;box-shadow:var(--shadow);font-weight:800}
+.hero{margin-top:18px;background:linear-gradient(135deg,#5b5be7,#7b61ff 55%,#19b7a5);color:white;border-radius:30px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"⭐ 🧠 🚀";position:absolute;right:22px;bottom:12px;font-size:48px;opacity:.18}
+.hero h1{font-size:36px;margin:0 0 8px}.hero p{max-width:700px;line-height:1.5;margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 12px}.mission{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mission button{padding:20px 12px;border-radius:20px;background:#f5f8ff;text-align:center;font-weight:900;color:var(--ink);transition:.15s}
+.mission button:hover{transform:translateY(-3px);background:#edf0ff}
+.icon{font-size:34px;display:block;margin-bottom:7px}.small{font-size:13px;color:var(--muted);font-weight:600}
+.progress-wrap{background:#e9eef5;border-radius:99px;height:14px;overflow:hidden}.progress{height:100%;background:linear-gradient(90deg,#19b7a5,#5b5be7);width:0%;transition:.3s}
+.quest{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.quest .question{font-size:29px;font-weight:900;margin:15px 0}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:650px}
+.answer{background:#f3f6ff;padding:18px;border-radius:18px;font-weight:900;font-size:19px;color:var(--ink);border:3px solid transparent}
+.answer:hover{border-color:#5b5be7}
+.feedback{min-height:28px;font-weight:900;margin-top:14px}
+.primary{background:var(--primary);color:#fff;padding:13px 20px;border-radius:16px;font-weight:900}
+.secondary{background:#e9fff9;color:#087f72;padding:13px 20px;border-radius:16px;font-weight:900}
+.memory{background:linear-gradient(135deg,#fff6d9,#fff);border:2px dashed #ffb703}
+.memory-items{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:38px;margin:18px 0}
+.memory-item{background:white;border-radius:18px;padding:12px 18px;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.hidden{display:none!important}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f7f9fc;border-radius:14px}.task.done{opacity:.55;text-decoration:line-through}.task input{width:20px;height:20px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.mission{grid-template-columns:1fr}.hero h1{font-size:29px}.answers{grid-template-columns:1fr}}
+</style>
+
+<style>
+@media(max-width:600px){
+  body{-webkit-tap-highlight-color:transparent}
+  button{touch-action:manipulation}
+  .app{padding:10px}
+  header{align-items:flex-start}
+  .logo{font-size:20px}
+  .logo-badge{width:44px;height:44px;border-radius:15px}
+  .stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .pill{padding:8px 7px;text-align:center;font-size:12px}
+  .hero{padding:20px;border-radius:24px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:14px}
+  .card{padding:16px;border-radius:20px}
+  .question{font-size:24px!important}
+  .answer{min-height:58px;font-size:18px;padding:14px}
+  .mission button{padding:15px 9px}
+  footer{padding-bottom:10px}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><div class="logo-badge">🧠</div> Mind Quest Junior</div>
+<div class="pill">✍️ Design by Vinay Mishra</div>
+  <div class="stats">
+    <div class="pill">⭐ XP <span id="xp">0</span></div>
+    <div class="pill">🪙 Coins <span id="coins">0</span></div>
+    <div class="pill">🔥 Streak <span id="streak">1</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>आज का Brain Adventure 🚀</h1>
+  <p>हर दिन छोटे-छोटे missions पूरे करो। खेलते-खेलते ध्यान, याददाश्त, logic और school-readiness मजबूत करो।</p>
+</section>
+
+<div class="grid">
+  <main>
+    <section class="card">
+      <h2>🎯 आज के Missions</h2>
+      <div class="mission">
+        <button onclick="startFocus()"><span class="icon">🎯</span>Focus Mission<span class="small">ध्यान और logic</span></button>
+        <button onclick="startMemory()"><span class="icon">🧩</span>Memory Mission<span class="small">याद रखने की practice</span></button>
+        <button onclick="startSpeed()"><span class="icon">⚡</span>Quick Brain<span class="small">सोचने की speed</span></button>
+      </div>
+    </section>
+
+    <section id="game" class="card quest">
+      <div id="welcome">
+        <div style="font-size:65px">🧠✨</div>
+        <h2>Ready, Little Brain Hero?</h2>
+        <p class="small">एक mission चुनो और adventure शुरू करो!</p>
+      </div>
+      <div id="challenge" class="hidden" style="width:100%">
+        <div class="small" id="modeName"></div>
+        <div class="question" id="question"></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+        <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next Mission ➜</button>
+      </div>
+      <div id="result" class="hidden">
+        <div style="font-size:65px">🏆</div>
+        <h2 id="resultTitle">Mission Complete!</h2>
+        <p id="resultText"></p>
+        <button class="primary" onclick="resetGame()">Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section class="card">
+      <h2>📚 आज की Study Readiness</h2>
+      <p class="small">Game के बाद यह छोटा routine पूरा करना है:</p>
+      <div class="task-list">
+        <label class="task"><input type="checkbox" onchange="taskDone(this)"> 5 min picture / book reading</label>
+        <label class="task"><input type="checkbox" onchange="taskDone(this)"> 3 new words बोलना</label>
+        <label class="task"><input type="checkbox" onchange="taskDone(this)"> 5 easy maths questions</label>
+        <label class="task"><input type="checkbox" onchange="taskDone(this)"> आज सीखी 3 चीजें याद करके बोलना</label>
+        <label class="task"><input type="checkbox" onchange="taskDone(this)"> 2 min शांत focus breathing</label>
+      </div>
+    </section>
+
+    <section class="card memory">
+      <h2>🧠 Memory Booster</h2>
+      <p class="small">नीचे की चीजों को 8 seconds ध्यान से देखो। फिर game तुम्हें याद करने को कहेगा।</p>
+      <div class="memory-items"><span class="memory-item">🍎</span><span class="memory-item">🚗</span><span class="memory-item">⭐</span><span class="memory-item">🐶</span></div>
+      <button class="secondary" onclick="startMemory()">Start Memory Test</button>
+    </section>
+
+    <section class="card">
+      <h2>🌱 Brain Garden</h2>
+      <p class="small">हर completed task से plant grow होगा।</p>
+      <div style="font-size:48px;text-align:center" id="garden">🌱</div>
+      <div class="progress-wrap"><div class="progress" id="gardenProgress"></div></div>
+    </section>
+  </aside>
+</div>
+
+<section class="card" style="margin-top:18px">
+  <h2>🇬🇺🇸🇬 Gujarati → English Mission</h2>
+  <p class="small">ગુજરાતી શબ્દ ઓળખો અને English word શીખો. Speak, remember, and play!</p>
+  <div class="mission">
+    <button onclick="startEnglish('પાણી','WATER','💧')"><span class="icon">💧</span>પાણી → WATER<span class="small">Say it aloud</span></button>
+    <button onclick="startEnglish('બિલાડી','CAT','🐱')"><span class="icon">🐱</span>બિલાડી → CAT<span class="small">Picture + word</span></button>
+    <button onclick="startEnglish('સૂર્ય','SUN','☀️')"><span class="icon">☀️</span>સૂર્ય → SUN<span class="small">Remember it</span></button>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px">
+  <h2>🗣️ English Speak Challenge</h2>
+  <p id="englishPrompt" class="small">Press START. A Gujarati word will appear. Choose its English meaning.</p>
+  <div id="englishChallenge" class="hidden">
+    <div class="question" id="englishQuestion"></div>
+    <div class="answers" id="englishAnswers"></div>
+    <div class="feedback" id="englishFeedback"></div>
+  </div>
+  <button id="englishStart" class="primary" onclick="startEnglishRound()">START ENGLISH</button>
+</section>
+
+<section class="card" style="margin-top:18px;background:linear-gradient(135deg,#fff3fb,#eef7ff)">
+  <h2>👭 Anushka & Shivans — Best Friend Adventure</h2>
+  <p class="small">બે best friends સાથે રમે, બોલે, યાદ રાખે અને English શીખે. 💕</p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0">
+    <button class="primary" onclick="playGujaratiWelcome()">🔊 ગુજરાતી માં સાંભળો</button>
+    <button class="secondary" onclick="playEnglishWord()">🗣️ English બોલો</button>
+  </div>
+
+  <div id="friendStory" style="background:white;border-radius:20px;padding:18px;font-size:18px;line-height:1.6">
+    <b>🎀 Anushka:</b> “ચાલ Shivans! આજે આપણે Brain Adventure રમીએ!”<br>
+    <b>🚀 Shivans:</b> “હા! પહેલા English શીખીએ અને પછી treasure ખોલીએ!”
+  </div>
+
+  <div class="mission" style="margin-top:14px">
+    <button onclick="friendAction('listen')"><span class="icon">👂</span>સાંભળો<span class="small">Story સાંભળો</span></button>
+    <button onclick="friendAction('remember')"><span class="icon">🧠</span>યાદ રાખો<span class="small">3 વસ્તુ યાદ કરો</span></button>
+    <button onclick="friendAction('speak')"><span class="icon">🗣️</span>બોલો<span class="small">English બોલો</span></button>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px">
+  <h2>🎵 Mini Gujarati-English Poem</h2>
+  <div id="poem" style="font-size:20px;line-height:1.8;background:#fffaf0;border-radius:18px;padding:16px">
+    🌞 Sun એટલે સૂરજ, bright and high,<br>
+    💧 Water એટલે પાણી, drink it — my!<br>
+    🐱 Cat એટલે બિલાડી, say it clear,<br>
+    ⭐ Learn new English, give a cheer! 🎉
+  </div>
+  <button class="primary" style="margin-top:12px" onclick="speakPoem()">🔊 Poem સાંભળો</button>
+</section>
+
+<section class="card" style="margin-top:18px;background:linear-gradient(135deg,#fff7e8,#f2f0ff)">
+  <h2>🎭 Cartoon Voice & Mimic Zone</h2>
+  <p class="small">Original Gujarati child-friendly cartoon voice — playful, cute and energetic. Inspired by a general Indian kids-cartoon feel, not an imitation of any specific show or character.</p>
+  <div class="mission">
+    <button onclick="cartoonVoice('anushka')"><span class="icon">🎀</span>Anushka બોલે<span class="small">Cute & curious</span></button>
+    <button onclick="cartoonVoice('shivans')"><span class="icon">🚀</span>Shivans બોલે<span class="small">Funny & energetic</span></button>
+    <button onclick="mimicChallenge()"><span class="icon">🎤</span>Copy Me<span class="small">સાંભળો અને બોલો</span></button>
+  </div>
+  <div id="mimicBox" style="margin-top:14px;background:white;border-radius:18px;padding:16px;font-size:19px">
+    🎤 “હું બોલું, તમે બોલો!” — Start a mimic challenge.
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px">
+  <h2>🃏 Play Cards — Learning Magic</h2>
+  <p class="small">એક card પસંદ કરો. દરેક card માં એક નાનું learning action છે.</p>
+  <div class="mission">
+    <button onclick="playCard('memory')"><span class="icon">🧠</span>Memory Card<span class="small">જુઓ → છુપાવો → યાદ કરો</span></button>
+    <button onclick="playCard('english')"><span class="icon">🇬🇧</span>English Card<span class="small">Gujarati → English</span></button>
+    <button onclick="playCard('action')"><span class="icon">🏃</span>Action Card<span class="small">Move & answer</span></button>
+    <button onclick="playCard('sound')"><span class="icon">🔊</span>Sound Card<span class="small">Listen & repeat</span></button>
+  </div>
+  <div id="cardChallenge" class="hidden" style="margin-top:14px;text-align:center;background:#fffaf0;border-radius:18px;padding:18px">
+    <div id="cardEmoji" style="font-size:55px"></div>
+    <div id="cardText" style="font-size:22px;font-weight:900;margin:8px"></div>
+    <button class="primary" onclick="completePlayCard()">✅ Done!</button>
+  </div>
+</section>
+<footer>Mind Quest Junior • Design by Vinay Mishra • Playful learning practice, not an IQ or clinical intelligence test. Gujarati voice uses the mobile browser voice engine when available.</footer>
+</div>
+
+<script>
+const focusQuestions=[
+ {q:"कौन सा shape बाकी से अलग है?",a:["🔵 🔵 🔵","🔺 🔺 🔺","🟦 🟦 🔺","⭐ ⭐ ⭐"],c:2},
+ {q:"अगर 2 birds हैं और 2 और आ जाएं, तो कुल कितने?",a:["2","3","4","5"],c:2},
+ {q:"कौन सा number 5 के बाद आता है?",a:["3","4","6","8"],c:2},
+ {q:"सुबह के बाद क्या आता है?",a:["रात","दोपहर","कल","सप्ताह"],c:1},
+ {q:"इनमें सबसे बड़ा कौन है?",a:["🐜","🐱","🐘","🐭"],c:2}
+];
+const speedQuestions=[
+ {q:"3 + 2 = ?",a:["4","5","6","7"],c:1},
+ {q:"10 में से 1 कम?",a:["8","9","10","11"],c:1},
+ {q:"A, B, C, ?",a:["D","E","F","Z"],c:0},
+ {q:"कौन सा फल है?",a:["🚗","🍎","✏️","🧸"],c:1},
+ {q:"2, 4, 6, ?",a:["7","8","9","10"],c:1}
+];
+let mode=[],index=0,score=0,xp=Number(localStorage.getItem("mqxp")||0),coins=Number(localStorage.getItem("mqcoins")||0),streak=Number(localStorage.getItem("mqstreak")||1);
+updateStats();
+
+function updateStats(){
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("streak").textContent=streak;
+}
+function startFocus(){start(focusQuestions,"🎯 Focus Mission")}
+function startSpeed(){start(speedQuestions,"⚡ Quick Brain")}
+function start(modeData,name){
+ mode=modeData; index=0; score=0;
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("challenge").classList.remove("hidden");
+ document.getElementById("modeName").textContent=name;
+ renderQuestion();
+ document.getElementById("game").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderQuestion(){
+ const item=mode[index];
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ const box=document.getElementById("answers");box.innerHTML="";
+ item.a.forEach((text,i)=>{
+   const b=document.createElement("button");b.className="answer";b.textContent=text;
+   b.onclick=()=>answer(i);box.appendChild(b);
+ });
+}
+function answer(i){
+ const item=mode[index], buttons=[...document.querySelectorAll(".answer")];
+ buttons.forEach(b=>b.disabled=true);
+ if(i===item.c){
+   score++; xp+=10; coins+=2;
+   document.getElementById("feedback").textContent="🌟 Great thinking! +10 XP";
+ }else{
+   document.getElementById("feedback").textContent="💡 Nice try! Let's learn and try the next one.";
+ }
+ localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){
+ index++;
+ if(index>=mode.length) finish(); else renderQuestion();
+}
+function finish(){
+ document.getElementById("challenge").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("resultText").textContent=`तुमने ${score}/${mode.length} challenges सही किए। आज तुमने ${score*10} XP कमाए!`;
+ if(score===mode.length){xp+=20;coins+=5;document.getElementById("resultTitle").textContent="🏆 Brain Champion!";}else document.getElementById("resultTitle").textContent="🌟 Good Job, Brain Hero!";
+ localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+}
+function resetGame(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("welcome").classList.remove("hidden");
+}
+function startMemory(){
+ const game=document.getElementById("game");
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("challenge").classList.remove("hidden");
+ document.getElementById("modeName").textContent="🧩 Memory Mission";
+ document.getElementById("question").textContent="8 seconds में याद करो: 🍎 🚗 ⭐ 🐶";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("feedback").textContent="👀 Look carefully...";
+ document.getElementById("nextBtn").classList.add("hidden");
+ setTimeout(()=>{
+   document.getElementById("question").textContent="इनमें से कौन-कौन सी चीजें थीं?";
+   const opts=["🍎 🚗 ⭐ 🐶","🍎 🚲 ⭐ 🐱","🍌 🚗 ❤️ 🐶","🍎 🚌 ⭐ 🐱"];
+   opts.forEach((t,i)=>{
+     const b=document.createElement("button");b.className="answer";b.textContent=t;
+     b.onclick=()=>{
+       [...document.querySelectorAll(".answer")].forEach(x=>x.disabled=true);
+       if(i===0){score=1;xp+=20;coins+=4;document.getElementById("feedback").textContent="🧠 Excellent memory! +20 XP";}
+       else document.getElementById("feedback").textContent="💪 Almost! Memory grows with practice.";
+       localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+       document.getElementById("nextBtn").classList.remove("hidden");
+       document.getElementById("nextBtn").onclick=finishMemory;
+     };document.getElementById("answers").appendChild(b);
+   });
+ },8000);
+ game.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function finishMemory(){
+ document.getElementById("challenge").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("resultTitle").textContent="🧠 Memory Mission Complete!";
+ document.getElementById("resultText").textContent="आज की memory practice पूरी हुई। कल नई memory challenge मिलेगी!";
+}
+function taskDone(el){
+ const row=el.parentElement;row.classList.toggle("done",el.checked);
+ const done=document.querySelectorAll(".task input:checked").length;
+ document.getElementById("gardenProgress").style.width=(done/5*100)+"%";
+ document.getElementById("garden").textContent=["🌱","🌿","🌿🌱","🌳🌿","🌳🌳","🌳🌳🌸"][done];
+ if(el.checked){xp+=5;coins+=1;localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();}
+}
+
+const englishWords=[
+ {gu:"પાણી",en:"WATER",emoji:"💧",opts:["WATER","MILK","BOOK","SUN"]},
+ {gu:"બિલાડી",en:"CAT",emoji:"🐱",opts:["DOG","CAT","COW","BIRD"]},
+ {gu:"સૂર્ય",en:"SUN",emoji:"☀️",opts:["MOON","STAR","SUN","RAIN"]},
+ {gu:"પુસ્તક",en:"BOOK",emoji:"📖",opts:["PEN","BOOK","BALL","BAG"]},
+ {gu:"ઘર",en:"HOUSE",emoji:"🏠",opts:["SCHOOL","HOUSE","TREE","CAR"]},
+ {gu:"કૂતરો",en:"DOG",emoji:"🐶",opts:["DOG","CAT","FISH","COW"]},
+ {gu:"ફૂલ",en:"FLOWER",emoji:"🌸",opts:["TREE","FLOWER","APPLE","SUN"]},
+ {gu:"સફરજન",en:"APPLE",emoji:"🍎",opts:["BANANA","APPLE","MANGO","BALL"]}
+];
+let englishIndex=0, englishScore=0;
+
+function startEnglish(gu,en,emoji){
+ document.getElementById("englishChallenge").classList.remove("hidden");
+ document.getElementById("englishStart").classList.add("hidden");
+ document.getElementById("englishQuestion").textContent=emoji+"  "+gu+"  → ?";
+ const item=englishWords.find(x=>x.en===en) || englishWords[0];
+ const box=document.getElementById("englishAnswers"); box.innerHTML="";
+ document.getElementById("englishFeedback").textContent="Say the English word aloud! 🗣️";
+ item.opts.forEach(opt=>{
+   const b=document.createElement("button");b.className="answer";b.textContent=opt;
+   b.onclick=()=>{
+     [...box.querySelectorAll("button")].forEach(x=>x.disabled=true);
+     if(opt===en){
+       xp+=15;coins+=3; document.getElementById("englishFeedback").textContent="🌟 Excellent! "+en+"!";
+     }else{
+       document.getElementById("englishFeedback").textContent="💡 Try again tomorrow. The word is "+en+".";
+     }
+     localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+   };
+   box.appendChild(b);
+ });
+ document.getElementById("englishPrompt").textContent="Gujarati → English: look, think, say, remember.";
+ document.getElementById("englishChallenge").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function startEnglishRound(){
+ englishIndex=0;englishScore=0;
+ document.getElementById("englishStart").classList.add("hidden");
+ document.getElementById("englishChallenge").classList.remove("hidden");
+ renderEnglish();
+}
+function renderEnglish(){
+ const item=englishWords[englishIndex];
+ document.getElementById("englishQuestion").textContent=item.emoji+"  "+item.gu+"  → ?";
+ document.getElementById("englishFeedback").textContent="Choose the English word and say it aloud.";
+ const box=document.getElementById("englishAnswers");box.innerHTML="";
+ item.opts.forEach(opt=>{
+   const b=document.createElement("button");b.className="answer";b.textContent=opt;
+   b.onclick=()=>{
+     [...box.querySelectorAll("button")].forEach(x=>x.disabled=true);
+     if(opt===item.en){
+       englishScore++;xp+=15;coins+=3;
+       document.getElementById("englishFeedback").textContent="🌟 Correct! Say: "+item.en;
+     }else{
+       document.getElementById("englishFeedback").textContent="💡 Correct word: "+item.en;
+     }
+     localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+     setTimeout(()=>{
+       englishIndex++;
+       if(englishIndex<englishWords.length) renderEnglish();
+       else{
+         document.getElementById("englishQuestion").textContent="🏆 English Mission Complete!";
+         document.getElementById("englishFeedback").textContent=`You remembered ${englishScore}/${englishWords.length} words.`;
+         box.innerHTML="";
+         document.getElementById("englishStart").textContent="PLAY AGAIN";
+         document.getElementById("englishStart").classList.remove("hidden");
+       }
+     },700);
+   };
+   box.appendChild(b);
+ });
+}
+
+
+function speakGujarati(text){
+  if(!("speechSynthesis" in window)){
+    alert("આ mobile/browser માં voice support ઉપલબ્ધ નથી. Chrome માં ફરી પ્રયાસ કરો.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="gu-IN";
+  u.rate=0.82;
+  u.pitch=1.18;
+  speechSynthesis.speak(u);
+}
+
+function speakEnglish(text){
+  if(!("speechSynthesis" in window)){
+    alert("આ mobile/browser માં voice support ઉપલબ્ધ નથી.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-IN";
+  u.rate=0.78;
+  u.pitch=1.15;
+  speechSynthesis.speak(u);
+}
+
+function playGujaratiWelcome(){
+  speakGujarati("હાય Anushka અને Shivans! ચાલો મારા નાનકડા Brain Heroes! આજે આપણે રમતાં રમતાં શીખીશું. પહેલા ધ્યાનથી સાંભળો, પછી યાદ રાખો, અને છેલ્લે English બોલીને બતાવો. તૈયાર છો? ચાલો, મજા શરૂ!");
+}
+
+function playEnglishWord(){
+  speakEnglish("Water. Water. This is water. હવે તમે બોલો — Water!");
+}
+
+function friendAction(type){
+  const story=document.getElementById("friendStory");
+  if(type==="listen"){
+    story.innerHTML="<b>🎀 Anushka:</b> “Shivans, ધ્યાનથી સાંભળ! પાણી એટલે WATER!”<br><b>🚀 Shivans:</b> “WATER! હું યાદ રાખીશ!”";
+    speakGujarati("Anushka કહે છે: પાણી એટલે WATER. Shivans કહે છે: WATER! હું યાદ રાખીશ!");
+  }else if(type==="remember"){
+    story.innerHTML="<b>🧠 Memory Challenge:</b><br>💧 WATER &nbsp; 🐱 CAT &nbsp; ☀️ SUN<br><span class='small'>5 seconds જુઓ... પછી screen પરથી જોઈને વગર બોલવાનો પ્રયાસ કરો!</span>";
+    speakGujarati("પાંચ સેકન્ડ માટે જુઓ: પાણી, બિલાડી, સૂરજ. હવે screen જોયા વગર યાદ કરીને બોલો!");
+  }else{
+    story.innerHTML="<b>🗣️ Speak Challenge:</b><br>💧 WATER<br><span class='small'>મોટા અવાજે બોલો: WATER!</span>";
+    speakEnglish("Water. Water. Great job! Now you say Water!");
+    xp+=10;coins+=2;
+    localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+  }
+}
+
+function speakPoem(){
+  speakGujarati("Sun એટલે સૂરજ, bright and high. Water એટલે પાણી. Cat એટલે બિલાડી. Learn new English, give a cheer!");
+}
+
+
+function cartoonVoice(character){
+  if(!("speechSynthesis" in window)){
+    alert("Chrome/mobile browser માં voice support ઉપલબ્ધ નથી.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance();
+  if(character==="anushka"){
+    u.text="હાય! હું Anushka છું! ચાલો ને, આજે એક સરસ learning adventure રમીએ! પાણી એટલે WATER! બોલો, WATER!";
+    u.lang="gu-IN"; u.rate=0.88; u.pitch=1.55;
+  }else{
+    u.text="અરે વાહ! હું Shivans છું! હું ready છું! પહેલા clue શોધીએ અને પછી treasure ખોલીએ! WATER!";
+    u.lang="gu-IN"; u.rate=0.96; u.pitch=1.28;
+  }
+  speechSynthesis.speak(u);
+}
+
+const playCards={
+ memory:{emoji:"🧠",text:"5 seconds જુઓ: 🍎 ⭐ 🐶 💧 પછી આંખ હટાવીને 4 વસ્તુ યાદ કરો."},
+ english:{emoji:"🇬🇧",text:"ગુજરાતી શબ્દ: પાણી 💧 — English માં બોલો: WATER!"},
+ action:{emoji:"🏃",text:"Action! ઉભા થાઓ, 3 jumps કરો અને પછી કહો: ONE, TWO, THREE!"},
+ sound:{emoji:"🎤",text:"સાંભળો: CAT. હવે તમે 2 વાર બોલો: CAT, CAT!"}
+};
+let activeCard=null;
+
+function playCard(type){
+ activeCard=type;
+ const c=playCards[type];
+ document.getElementById("cardChallenge").classList.remove("hidden");
+ document.getElementById("cardEmoji").textContent=c.emoji;
+ document.getElementById("cardText").textContent=c.text;
+ if(type==="english") speakEnglish("Water. Water. Now you say Water!");
+ if(type==="sound") speakEnglish("Cat. Cat. Now you say Cat!");
+ if(type==="action") speakGujarati("ત્રણ jumps કરો અને પછી બોલો: One, Two, Three!");
+ if(type==="memory") speakGujarati("પાંચ સેકન્ડ ધ્યાનથી જુઓ. હવે યાદ રાખો!");
+ document.getElementById("cardChallenge").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function completePlayCard(){
+ xp+=10;coins+=2;
+ localStorage.setItem("mqxp",xp);localStorage.setItem("mqcoins",coins);updateStats();
+ document.getElementById("cardText").textContent="🌟 Mission complete! +10 XP +2 Coins";
+ if(activeCard==="memory") speakGujarati("વાહ! તમારી memory strong બની રહી છે!");
+ else speakGujarati("શાબાશ! તમે ખૂબ સરસ કર્યું!");
+}
+
+function mimicChallenge(){
+ const lines=[
+   "ચાલો બોલીએ: હેલો! કેમ છો?",
+   "પાણી એટલે WATER!",
+   "હું એક Brain Hero છું!",
+   "એક, બે, ત્રણ — Let's play!",
+   "હું સાંભળું છું, યાદ રાખું છું અને બોલું છું!"
+ ];
+ const line=lines[Math.floor(Math.random()*lines.length)];
+ document.getElementById("mimicBox").innerHTML="🎤 <b>મારી પાછળ બોલો:</b><br><span style='font-size:24px'>"+line+"</span>";
+ speakGujarati(line);
+}
+
+</script>
+</body>
+</html>
